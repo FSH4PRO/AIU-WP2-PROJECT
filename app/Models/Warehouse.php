@@ -18,4 +18,9 @@ class Warehouse extends Model
     {
         return $this->belongsToMany(Product::class, 'warehouse_product');
     }
+
+    public function stores()
+    {
+        return $this->belongsToMany(Store::class, 'warehouse_store');
+    }
 }

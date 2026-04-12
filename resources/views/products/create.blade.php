@@ -221,15 +221,17 @@
 
                 <div class="col-md-6">
                     <label class="form-label">{{ __('messages.store') }}</label>
-                    <select id="store_id" name="store_id" class="form-select @error('store_id') is-invalid @enderror">
-                        <option value="">{{ __('messages.select_store') }}</option>
+                    <select id="store_ids" name="store_ids[]" multiple size="5" class="form-select @error('store_ids') is-invalid @enderror @error('store_ids.*') is-invalid @enderror">
                         @foreach($stores as $store)
-                            <option value="{{ $store->id }}" {{ old('store_id') == $store->id ? 'selected' : '' }}>
+                            <option value="{{ $store->id }}" {{ in_array($store->id, old('store_ids', [])) ? 'selected' : '' }}>
                                 {{ $store->name }}
                             </option>
                         @endforeach
                     </select>
-                    @error('store_id')
+                    @error('store_ids')
+                        <div class="invalid-feedback">{{ $message }}</div>
+                    @enderror
+                    @error('store_ids.*')
                         <div class="invalid-feedback">{{ $message }}</div>
                     @enderror
                 </div>

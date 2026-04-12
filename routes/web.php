@@ -4,6 +4,7 @@ use App\Http\Controllers\AuthController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\HrEmployeeController;
 use App\Http\Controllers\ProductController;
+use App\Http\Controllers\StoreController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
@@ -44,4 +45,7 @@ Route::middleware(['web'])->group(function () {
     Route::get('/products/warehouse/{name}', [ProductController::class, 'byWarehouse'])->name('products.warehouse');
     Route::get('/products/store/{name}', [ProductController::class, 'byStore'])->name('products.byStore');
     Route::resource('products', ProductController::class);
+
+    // Store Branch Management
+    Route::resource('stores', StoreController::class);
 });

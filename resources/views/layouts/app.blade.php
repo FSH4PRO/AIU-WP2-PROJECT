@@ -247,8 +247,11 @@
             <a href="{{ route('products.index') }}" class="nav-link {{ request()->routeIs('products.*') ? 'active' : '' }}">
                 <i class="fas fa-boxes"></i> {{ __('messages.products') }}
             </a>
+            <a href="{{ route('stores.index') }}" class="nav-link {{ request()->routeIs('stores.*') ? 'active' : '' }}">
+                <i class="fas fa-store"></i> {{ __('messages.stores') }}
+            </a>
             <a href="#" class="nav-link disabled">
-                <i class="fas fa-store"></i> {{ __('messages.branches_regions') }}
+                <i class="fas fa-map-marked-alt"></i> {{ __('messages.branches_regions') }}
             </a>
             <a href="#" class="nav-link disabled">
                 <i class="fas fa-user-friends"></i> {{ __('messages.customers') }}

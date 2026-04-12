@@ -59,6 +59,11 @@ class Employee extends Model
         return $this->belongsTo(EmployeeStatus::class, 'employee_status_id');
     }
 
+    public function store(): BelongsTo
+    {
+        return $this->belongsTo(Store::class, 'store_id');
+    }
+
     public function getFullNameAttribute(): string
     {
         return trim("{$this->first_name} {$this->last_name}");

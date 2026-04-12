@@ -65,7 +65,8 @@ class ProductController extends Controller
             'price' => ['required', 'numeric', 'min:0'],
             'description' => ['nullable', 'string'],
             'warehouse_id' => ['nullable', 'exists:warehouses,id'],
-            'store_id' => ['nullable', 'exists:stores,id'],
+            'store_ids' => ['nullable', 'array'],
+            'store_ids.*' => ['exists:stores,id'],
             'image' => ['nullable', 'file', 'mimes:jpg,jpeg,png,gif,webp', 'max:2048'],
         ]);
 
@@ -90,8 +91,8 @@ class ProductController extends Controller
             $product->warehouses()->sync([$validated['warehouse_id']]);
         }
 
-        if (!empty($validated['store_id'])) {
-            $product->stores()->sync([$validated['store_id']]);
+        if (!empty($validated['store_ids'])) {
+            $product->stores()->sync($validated['store_ids']);
         }
 
         return redirect()
@@ -145,7 +146,8 @@ class ProductController extends Controller
             'price' => ['required', 'numeric', 'min:0'],
             'description' => ['nullable', 'string'],
             'warehouse_id' => ['nullable', 'exists:warehouses,id'],
-            'store_id' => ['nullable', 'exists:stores,id'],
+            'store_ids' => ['nullable', 'array'],
+            'store_ids.*' => ['exists:stores,id'],
             'image' => ['nullable', 'file', 'mimes:jpg,jpeg,png,gif,webp', 'max:2048'],
         ]);
 
@@ -172,7 +174,7 @@ class ProductController extends Controller
 
         // Sync relationships
         $product->warehouses()->sync(!empty($validated['warehouse_id']) ? [$validated['warehouse_id']] : []);
-        $product->stores()->sync(!empty($validated['store_id']) ? [$validated['store_id']] : []);
+        $product->stores()->sync(!empty($validated['store_ids']) ? $validated['store_ids'] : []);
 
         return redirect()
             ->route('products.index')
