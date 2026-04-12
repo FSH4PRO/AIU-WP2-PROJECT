@@ -195,5 +195,6 @@ return [
     'details' => 'Details',
     'delete' => 'Delete',
     'confirm_delete' => 'Are you sure you want to delete this product?',
+    'search' => 'Search',
 ];
 

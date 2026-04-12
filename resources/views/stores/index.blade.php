@@ -3,6 +3,7 @@
 @section('title', __('messages.stores_list'))
 
 @section('content')
+
     <div class="dashboard-card p-4 shadow-sm">
         <div class="d-flex justify-content-between align-items-center mb-4">
             <div>
