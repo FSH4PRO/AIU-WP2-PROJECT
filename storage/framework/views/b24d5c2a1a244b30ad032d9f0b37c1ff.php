@@ -97,13 +97,6 @@
             </div>
         <?php endif; ?>
 
-        <?php if(session('status')): ?>
-            <div class="alert alert-success border-0 shadow-sm mb-4" style="border-right: 5px solid #1cc88a !important;">
-                <i class="fas fa-check-circle me-2"></i> <?php echo e(session('status')); ?>
-
-            </div>
-        <?php endif; ?>
-
         <div class="row g-4">
             <div class="col-lg-6">
                 <div class="structure-card p-4">

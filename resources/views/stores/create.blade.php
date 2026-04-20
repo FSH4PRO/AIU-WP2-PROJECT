@@ -25,7 +25,14 @@
 
                 <div class="col-md-6">
                     <label class="form-label">{{ __('messages.governorate') }}</label>
-                    <input type="text" name="city" value="{{ old('city') }}" class="form-control @error('city') is-invalid @enderror">
+                    <select name="city" class="form-select @error('city') is-invalid @enderror">
+                        <option value="">{{ __('messages.select_governorate') }}</option>
+                        @foreach($provinces as $province)
+                            <option value="{{ $province->name }}" {{ old('city') == $province->name ? 'selected' : '' }}>
+                                {{ $province->name }}
+                            </option>
+                        @endforeach
+                    </select>
                     @error('city')<div class="invalid-feedback">{{ $message }}</div>@enderror
                 </div>
 

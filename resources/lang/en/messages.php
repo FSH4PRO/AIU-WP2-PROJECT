@@ -297,4 +297,10 @@ return [
     'warehouse_deleted_success'       => 'Warehouse deleted successfully.',
     'warehouse_cannot_delete_linked'  => 'Cannot delete warehouse because it is linked to stores or products.',
     'warehouse_no_staff_assigned'     => 'No staff assigned yet.',
+    'father_name'                      => 'Father\'s Name',
+    'products_title' => 'Products',
+    'change_status' => 'Change Status',
+    'select_status' => 'Select Status',
+    'password' => 'Password',
+    'confirm_password' => 'Confirm Password',
 ];

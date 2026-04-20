@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Employee;
 use App\Models\Governorate;
+use App\Models\Province;
 use App\Models\Store;
 use App\Models\Warehouse;
 use Illuminate\Http\Request;
@@ -126,7 +127,9 @@ class WarehouseController extends Controller
         return view('warehouses.create', [
             'cities'    => $this->cities(),
             'managers'  => Employee::with('role')
-                ->whereHas('role', fn($q) => $q->where('name', 'manager'))
+                ->whereHas('role', fn($q) => $q->where('name', 'manager'))->Where('department_id', function($q) {
+                    $q->select('id')->from('departments')->where('name', 'warehouses');
+                })
                 ->orderBy('last_name')->get(),
             'stores'    => Store::orderBy('name')->get(),
             'warehouse' => null,
@@ -149,6 +152,7 @@ class WarehouseController extends Controller
             'phone'      => ['nullable', 'string', 'regex:/^\+?[0-9\s\-]{7,20}$/'],
             'manager_id' => 'nullable|exists:personal_information,id',
             'brochure'   => 'nullable|file|mimes:pdf,doc,docx|max:5120',
+            'store_ids'  => 'nullable|array',
         ]);
 
         if ($request->hasFile('brochure')) {
@@ -200,7 +204,9 @@ class WarehouseController extends Controller
         return view('warehouses.create', [
             'cities'    => $this->cities(),
             'managers'  => Employee::with('role')
-                ->whereHas('role', fn($q) => $q->where('name', 'manager'))
+                ->whereHas('role', fn($q) => $q->where('name', 'manager'))->Where('department_id', function($q) {
+                    $q->select('id')->from('departments')->where('name', 'warehouses');
+                })
                 ->orderBy('last_name')->get(),
             'stores'    => Store::orderBy('name')->get(),
             'warehouse' => $warehouse->load('stores'),
@@ -223,6 +229,7 @@ class WarehouseController extends Controller
             'phone'      => ['nullable', 'string', 'regex:/^\+?[0-9\s\-]{7,20}$/'],
             'manager_id' => 'nullable|exists:personal_information,id',
             'brochure'   => 'nullable|file|mimes:pdf,doc,docx|max:5120',
+            'store_ids'  => 'nullable|array',
         ]);
 
         if ($request->hasFile('brochure')) {
@@ -235,8 +242,10 @@ class WarehouseController extends Controller
 
         $warehouse->update($validated);
 
-        if ($request->has('store_ids')) {
-            $warehouse->stores()->sync($request->input('store_ids', []));
+        if ($request->filled('store_ids')) {
+            $warehouse->stores()->sync($request->input('store_ids'));
+        } else {
+            $warehouse->stores()->detach();
         }
 
         return response()->json([
@@ -255,7 +264,7 @@ class WarehouseController extends Controller
             return response()->json(['message' => __('messages.unauthorized')], 401);
         }
 
-        if (session('user_role') !== 'manager') {
+        if (session('role_name') !== 'manager') {
             return response()->json(['message' => __('messages.unauthorized')], 403);
         }
 
@@ -337,7 +346,6 @@ class WarehouseController extends Controller
     // ── Helper: city list ────────────────────────────────────
     private function cities(): array
     {
-        return ['دمشق', 'حلب', 'حمص', 'اللاذقية', 'حماة', 'طرطوس',
-                'دير الزور', 'الرقة', 'درعا', 'السويداء', 'القنيطرة', 'إدلب'];
+        return Province::all()->pluck('name')->toArray();
     }
 }

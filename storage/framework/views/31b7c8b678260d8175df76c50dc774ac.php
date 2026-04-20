@@ -87,7 +87,7 @@
                     <p class="lead opacity-75"><?php echo e(__('messages.dashboard_subtitle')); ?></p>
                     <div class="mt-4">
                         <span
-                            class="badge bg-white text-primary px-3 py-2 rounded-pill"><?php echo e(__('messages.user_role', ['role' => session('user_role')])); ?></span>
+                            class="badge bg-white text-primary px-3 py-2 rounded-pill"><?php echo e(__('messages.user_role', ['role' => session('role_name')])); ?></span>
                     </div>
                 </div>
             </div>
@@ -173,6 +173,24 @@
                     </div>
                 </a>
             </div>
+            
+            <div class="col-md-3">
+                <a href="<?php echo e(route('products.index')); ?>" style="text-decoration:none;">
+                    <div class="stat-card p-4 shadow-sm border-5" style="border-bottom:5px solid #f59e0b !important;">
+                        <div class="d-flex align-items-center justify-content-between">
+                            <div>
+                                <h6 class="text-muted fw-bold"><?php echo e(__('messages.products_title')); ?></h6>
+                                <h2 class="fw-bold mb-0 text-dark"><?php echo e($totalProducts ?? 0); ?></h2>
+                            </div>
+                            <div class="icon-box" style="background:#fffbeb; color:#f59e0b; width:60px; height:60px; border-radius:12px; display:flex; align-items:center; justify-content:center;">
+                                <i class="fas fa-boxes"></i>
+                            </div>
+                        </div>
+                    </div>
+                </a>
+            </div>
+
+
         </div>
 
         <h4 class="fw-bold mb-4 text-dark"><i class="fas fa-rocket me-2"></i> <?php echo e(__('messages.quick_access')); ?></h4>

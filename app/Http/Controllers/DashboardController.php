@@ -35,12 +35,15 @@ class DashboardController extends Controller
         // Block 4 stats
         $totalWarehouses = Warehouse::count();
 
+        $totalProducts = DB::table('products')->count();
+
         return view('dashboard', [
             'statusCounts'    => $statusCounts,
             'totalEmployees'  => Employee::count(),
             'totalCustomers'  => $totalCustomers,
             'vipCustomers'    => $vipCustomers,
             'totalWarehouses' => $totalWarehouses,
+            'totalProducts'   => $totalProducts,
         ]);
     }
 }

@@ -3,203 +3,304 @@
 @section('title', __('messages.customers_title'))
 
 @section('content')
-<style>
-    :root { --primary-blue:#003366; --accent-blue:#4e73df; --light-bg:#f4f7f6; }
-    .hero-section {
-        background: linear-gradient(135deg, #7c3aed 0%, #4e73df 100%);
-        color: white; padding: 30px; border-radius: 15px; margin-bottom: 30px;
-    }
-    .dashboard-card { border:none; border-radius:15px; background:#fff; box-shadow:0 4px 12px rgba(0,0,0,.06); margin-bottom:20px; }
-    .table thead th { border:none; color:var(--primary-blue); font-weight:700; padding:15px; background:#f8f9fc; }
-    .table tbody td { padding:14px 15px; vertical-align:middle; border-bottom:1px solid #f1f1f1; }
-    .customer-avatar { width:44px; height:44px; object-fit:cover; border-radius:50%; border:2px solid #e3e6f0; }
-    .customer-avatar-placeholder { width:44px; height:44px; border-radius:50%; background: linear-gradient(135deg,#7c3aed,#4e73df); color:#fff; display:flex; align-items:center; justify-content:center; font-weight:700; font-size:.9rem; }
-    .badge-vip { background:#7c3aed; color:#fff; padding:4px 10px; border-radius:20px; font-size:.75rem; }
-    .badge-regular { background:#e2e8f0; color:#475569; padding:4px 10px; border-radius:20px; font-size:.75rem; }
-    .badge-active   { background:#d1fae5; color:#065f46; padding:4px 10px; border-radius:20px; font-size:.75rem; }
-    .badge-inactive { background:#fee2e2; color:#991b1b; padding:4px 10px; border-radius:20px; font-size:.75rem; }
-    .badge-pending  { background:#fef3c7; color:#92400e; padding:4px 10px; border-radius:20px; font-size:.75rem; }
-    .btn-brand { background:var(--accent-blue); color:#fff; border-radius:8px; transition:.3s; }
-    .btn-brand:hover { background:var(--primary-blue); color:#fff; transform:translateY(-2px); }
-    #loadingSpinner { display:none; }
-</style>
+    <style>
+        :root {
+            --primary-blue: #003366;
+            --accent-blue: #4e73df;
+            --light-bg: #f4f7f6;
+        }
 
-{{-- HERO --}}
-<div class="hero-section">
-    <div class="d-flex justify-content-between align-items-center flex-wrap gap-3">
-        <div>
-            <h3 class="mb-1"><i class="fas fa-user-friends me-2"></i>{{ __('messages.customers_title') }}</h3>
-            <p class="mb-0 opacity-75">{{ __('messages.customers_subtitle') }}</p>
-        </div>
-        @if(session('user_role') === 'employee' || session('user_role') === 'manager')
-        <a href="{{ route('customers.create') }}" class="btn btn-light fw-semibold">
-            <i class="fas fa-plus me-1"></i> {{ __('messages.add_customer') }}
-        </a>
-        @endif
-    </div>
-</div>
+        .hero-section {
+            background: linear-gradient(135deg, #7c3aed 0%, #4e73df 100%);
+            color: white;
+            padding: 30px;
+            border-radius: 15px;
+            margin-bottom: 30px;
+        }
 
-{{-- SEARCH FILTERS --}}
-<div class="dashboard-card p-4 mb-4">
-    <div class="row g-3 align-items-end">
-        <div class="col-md-5">
-            <label class="form-label fw-semibold small text-muted">{{ __('messages.search') }}</label>
-            <div class="input-group">
-                <span class="input-group-text bg-white border-end-0"><i class="fas fa-search text-muted"></i></span>
-                <input type="text" id="searchInput" class="form-control border-start-0"
-                       placeholder="{{ __('messages.search_customers') }}">
+        .dashboard-card {
+            border: none;
+            border-radius: 15px;
+            background: #fff;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, .06);
+            margin-bottom: 20px;
+        }
+
+        .table thead th {
+            border: none;
+            color: var(--primary-blue);
+            font-weight: 700;
+            padding: 15px;
+            background: #f8f9fc;
+        }
+
+        .table tbody td {
+            padding: 14px 15px;
+            vertical-align: middle;
+            border-bottom: 1px solid #f1f1f1;
+        }
+
+        .customer-avatar {
+            width: 44px;
+            height: 44px;
+            object-fit: cover;
+            border-radius: 50%;
+            border: 2px solid #e3e6f0;
+        }
+
+        .customer-avatar-placeholder {
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #7c3aed, #4e73df);
+            color: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: .9rem;
+        }
+
+        .badge-vip {
+            background: #7c3aed;
+            color: #fff;
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: .75rem;
+        }
+
+        .badge-regular {
+            background: #e2e8f0;
+            color: #475569;
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: .75rem;
+        }
+
+        .badge-active {
+            background: #d1fae5;
+            color: #065f46;
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: .75rem;
+        }
+
+        .badge-inactive {
+            background: #fee2e2;
+            color: #991b1b;
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: .75rem;
+        }
+
+        .badge-pending {
+            background: #fef3c7;
+            color: #92400e;
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: .75rem;
+        }
+
+        .btn-brand {
+            background: var(--accent-blue);
+            color: #fff;
+            border-radius: 8px;
+            transition: .3s;
+        }
+
+        .btn-brand:hover {
+            background: var(--primary-blue);
+            color: #fff;
+            transform: translateY(-2px);
+        }
+
+        #loadingSpinner {
+            display: none;
+        }
+    </style>
+
+    {{-- HERO --}}
+    <div class="hero-section">
+        <div class="d-flex justify-content-between align-items-center flex-wrap gap-3">
+            <div>
+                <h3 class="mb-1"><i class="fas fa-user-friends me-2"></i>{{ __('messages.customers_title') }}</h3>
+                <p class="mb-0 opacity-75">{{ __('messages.customers_subtitle') }}</p>
             </div>
-        </div>
-        <div class="col-md-3">
-            <label class="form-label fw-semibold small text-muted">{{ __('messages.customer_type') }}</label>
-            <select id="typeFilter" class="form-select">
-                <option value="">{{ __('messages.all_types') }}</option>
-                @foreach($types as $t)
-                    <option value="{{ $t->id }}">{{ $t->name }}</option>
-                @endforeach
-            </select>
-        </div>
-        <div class="col-md-3">
-            <label class="form-label fw-semibold small text-muted">{{ __('messages.customer_status') }}</label>
-            <select id="statusFilter" class="form-select">
-                <option value="">{{ __('messages.all_statuses') }}</option>
-                @foreach($statuses as $s)
-                    <option value="{{ $s->id }}">{{ $s->name }}</option>
-                @endforeach
-            </select>
-        </div>
-        <div class="col-md-1 d-flex gap-2">
-            <button id="searchBtn" class="btn btn-brand w-100"><i class="fas fa-search"></i></button>
-            <button id="clearBtn" class="btn btn-outline-secondary w-100"><i class="fas fa-times"></i></button>
+            @if (session('role_name') === 'manager' || session('role_name') === 'employee')
+                <a href="{{ route('customers.create') }}" class="btn btn-light fw-semibold">
+                    <i class="fas fa-plus me-1"></i> {{ __('messages.add_customer') }}
+                </a>
+            @endif
         </div>
     </div>
-</div>
 
-{{-- RESULTS TABLE --}}
-<div class="dashboard-card">
-    <div class="p-4 border-bottom d-flex justify-content-between align-items-center">
-        <h6 class="mb-0 fw-bold"><i class="fas fa-table me-2 text-muted"></i>{{ __('messages.customer_list') }}</h6>
-        <span id="resultCount" class="badge bg-primary rounded-pill">0</span>
-    </div>
-
-    <div id="loadingSpinner" class="text-center py-5">
-        <div class="spinner-border text-primary" role="status"></div>
-        <p class="mt-2 text-muted small">Loading…</p>
-    </div>
-
-    <div class="table-responsive" id="tableWrapper">
-        <table class="table mb-0">
-            <thead>
-                <tr>
-                    <th>#</th>
-                    <th>{{ __('messages.photo') }}</th>
-                    <th>{{ __('messages.employee') }}</th>
-                    <th>{{ __('messages.contact_info') }}</th>
-                    <th>{{ __('messages.customer_type') }}</th>
-                    <th>{{ __('messages.customer_status') }}</th>
-                    <th>{{ __('messages.actions') }}</th>
-                </tr>
-            </thead>
-            <tbody id="customerTableBody">
-                <tr><td colspan="7" class="text-center py-5 text-muted">
-                    <i class="fas fa-search fa-2x mb-3 d-block opacity-25"></i>
-                    {{ __('messages.search_customers') }}
-                </td></tr>
-            </tbody>
-        </table>
-    </div>
-</div>
-
-{{-- CUSTOMER DETAIL MODAL --}}
-<div class="modal fade" id="customerModal" tabindex="-1">
-    <div class="modal-dialog modal-lg">
-        <div class="modal-content border-0 rounded-4">
-            <div class="modal-header" style="background:linear-gradient(135deg,#7c3aed,#4e73df);color:#fff;border-radius:16px 16px 0 0;">
-                <h5 class="modal-title"><i class="fas fa-user me-2"></i><span id="modalCustomerName"></span></h5>
-                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+    {{-- SEARCH FILTERS --}}
+    <div class="dashboard-card p-4 mb-4">
+        <div class="row g-3 align-items-end">
+            <div class="col-md-5">
+                <label class="form-label fw-semibold small text-muted">{{ __('messages.search') }}</label>
+                <div class="input-group">
+                    <span class="input-group-text bg-white border-end-0"><i class="fas fa-search text-muted"></i></span>
+                    <input type="text" id="searchInput" class="form-control border-start-0"
+                        placeholder="{{ __('messages.search_customers') }}">
+                </div>
             </div>
-            <div class="modal-body p-4" id="modalBody">
-                <div class="text-center py-4"><div class="spinner-border text-primary"></div></div>
+            <div class="col-md-3">
+                <label class="form-label fw-semibold small text-muted">{{ __('messages.customer_type') }}</label>
+                <select id="typeFilter" class="form-select">
+                    <option value="">{{ __('messages.all_types') }}</option>
+                    @foreach ($types as $t)
+                        <option value="{{ $t->id }}">{{ $t->name }}</option>
+                    @endforeach
+                </select>
             </div>
-        </div>
-    </div>
-</div>
-
-{{-- STATUS CHANGE MODAL (manager only) --}}
-@if(session('user_role') === 'manager')
-<div class="modal fade" id="statusModal" tabindex="-1">
-    <div class="modal-dialog modal-sm">
-        <div class="modal-content border-0 rounded-4">
-            <div class="modal-header bg-warning">
-                <h6 class="modal-title fw-bold">{{ __('messages.change_status') }}</h6>
-                <button class="btn-close" data-bs-dismiss="modal"></button>
-            </div>
-            <div class="modal-body p-3">
-                <input type="hidden" id="statusCustomerId">
-                <select id="newStatusSelect" class="form-select mb-3">
-                    @foreach($statuses as $s)
+            <div class="col-md-3">
+                <label class="form-label fw-semibold small text-muted">{{ __('messages.customer_status') }}</label>
+                <select id="statusFilter" class="form-select">
+                    <option value="">{{ __('messages.all_statuses') }}</option>
+                    @foreach ($statuses as $s)
                         <option value="{{ $s->id }}">{{ $s->name }}</option>
                     @endforeach
                 </select>
-                <button id="confirmStatusBtn" class="btn btn-warning w-100 fw-semibold">{{ __('messages.save') }}</button>
+            </div>
+            <div class="col-md-1 d-flex gap-2">
+                <button id="searchBtn" class="btn btn-brand w-100"><i class="fas fa-search"></i></button>
+                <button id="clearBtn" class="btn btn-outline-secondary w-100"><i class="fas fa-times"></i></button>
             </div>
         </div>
     </div>
-</div>
-@endif
+
+    {{-- RESULTS TABLE --}}
+    <div class="dashboard-card">
+        <div class="p-4 border-bottom d-flex justify-content-between align-items-center">
+            <h6 class="mb-0 fw-bold"><i class="fas fa-table me-2 text-muted"></i>{{ __('messages.customer_list') }}</h6>
+            <span id="resultCount" class="badge bg-primary rounded-pill">0</span>
+        </div>
+
+        <div id="loadingSpinner" class="text-center py-5">
+            <div class="spinner-border text-primary" role="status"></div>
+            <p class="mt-2 text-muted small">Loading…</p>
+        </div>
+
+        <div class="table-responsive" id="tableWrapper">
+            <table class="table mb-0">
+                <thead>
+                    <tr>
+                        <th>#</th>
+                        <th>{{ __('messages.photo') }}</th>
+                        <th>{{ __('messages.employee') }}</th>
+                        <th>{{ __('messages.contact_info') }}</th>
+                        <th>{{ __('messages.customer_type') }}</th>
+                        <th>{{ __('messages.customer_status') }}</th>
+                        <th>{{ __('messages.actions') }}</th>
+                    </tr>
+                </thead>
+                <tbody id="customerTableBody">
+                    <tr>
+                        <td colspan="7" class="text-center py-5 text-muted">
+                            <i class="fas fa-search fa-2x mb-3 d-block opacity-25"></i>
+                            {{ __('messages.search_customers') }}
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    {{-- CUSTOMER DETAIL MODAL --}}
+    <div class="modal fade" id="customerModal" tabindex="-1">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content border-0 rounded-4">
+                <div class="modal-header"
+                    style="background:linear-gradient(135deg,#7c3aed,#4e73df);color:#fff;border-radius:16px 16px 0 0;">
+                    <h5 class="modal-title"><i class="fas fa-user me-2"></i><span id="modalCustomerName"></span></h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body p-4" id="modalBody">
+                    <div class="text-center py-4">
+                        <div class="spinner-border text-primary"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    {{-- STATUS CHANGE MODAL (manager only) --}}
+
+    <div class="modal fade" id="statusModal" tabindex="-1">
+        <div class="modal-dialog modal-sm">
+            <div class="modal-content border-0 rounded-4">
+                <div class="modal-header bg-warning">
+                    <h6 class="modal-title fw-bold">{{ __('messages.change_status') }}</h6>
+                    <button class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body p-3">
+                    <input type="hidden" id="statusCustomerId">
+                    <select id="newStatusSelect" class="form-select mb-3">
+                        @foreach ($statuses as $s)
+                            <option value="{{ $s->id }}">{{ $s->name }}</option>
+                        @endforeach
+                    </select>
+                    <button id="confirmStatusBtn"
+                        class="btn btn-warning w-100 fw-semibold">{{ __('messages.save') }}</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
 @endsection
 
 @push('scripts')
-<script>
-const SEARCH_URL  = "{{ route('customers.search') }}";
-const SHOW_URL    = "{{ url('/api/customers') }}/";
-const STATUS_URL  = "{{ url('/api/customers') }}/";
-const DELETE_URL  = "{{ url('/api/customers') }}/";
-const EDIT_URL    = "{{ url('/customers') }}/";
-const IS_MANAGER  = {{ session('user_role') === 'manager' ? 'true' : 'false' }};
-const CSRF        = "{{ csrf_token() }}";
+    <script>
+        const SEARCH_URL = "{{ route('customers.search') }}";
+        const SHOW_URL = "{{ url('/api/customers') }}/";
+        const STATUS_URL = "{{ url('/api/customers') }}/";
+        const DELETE_URL = "{{ url('/api/customers') }}/";
+        const EDIT_URL = "{{ url('/customers') }}/";
+        const IS_MANAGER = {{ session('role_name') === 'manager' ? 'true' : 'false' }};
+        const CSRF = "{{ csrf_token() }}";
 
-/* ─── Search ─── */
-function doSearch() {
-    const params = new URLSearchParams({
-        search: $('#searchInput').val(),
-        type:   $('#typeFilter').val(),
-        status: $('#statusFilter').val(),
-    });
-    $('#loadingSpinner').show();
-    $('#tableWrapper').hide();
+        /* ─── Search ─── */
+        function doSearch() {
+            const params = new URLSearchParams({
+                search: $('#searchInput').val(),
+                type: $('#typeFilter').val(),
+                status: $('#statusFilter').val(),
+            });
+            $('#loadingSpinner').show();
+            $('#tableWrapper').hide();
 
-    $.get(SEARCH_URL + '?' + params, function(res) {
-        renderTable(res.data);
-    }).always(() => {
-        $('#loadingSpinner').hide();
-        $('#tableWrapper').show();
-    });
-}
+            $.get(SEARCH_URL + '?' + params, function(res) {
+                renderTable(res.data);
+            }).always(() => {
+                $('#loadingSpinner').hide();
+                $('#tableWrapper').show();
+            });
+        }
 
-function renderTable(data) {
-    $('#resultCount').text(data.length);
-    if (!data.length) {
-        $('#customerTableBody').html(`
+        function renderTable(data) {
+            $('#resultCount').text(data.length);
+            if (!data.length) {
+                $('#customerTableBody').html(`
             <tr><td colspan="7" class="text-center py-5 text-muted">
                 <i class="fas fa-inbox fa-2x mb-2 d-block opacity-25"></i>
                 {{ __('messages.no_customers_found') }}
             </td></tr>`);
-        return;
-    }
-    const rows = data.map((c, i) => {
-        const avatar = c.image_url
-            ? `<img src="${c.image_url}" class="customer-avatar" alt="">`
-            : `<div class="customer-avatar-placeholder">${c.name.charAt(0).toUpperCase()}</div>`;
+                return;
+            }
+            const rows = data.map((c, i) => {
+                const avatar = c.image_url ?
+                    `<img src="${c.image_url}" class="customer-avatar" alt="">` :
+                    `<div class="customer-avatar-placeholder">${c.name.charAt(0).toUpperCase()}</div>`;
 
-        const typeBadge   = c.type === 'VIP'
-            ? `<span class="badge-vip"><i class="fas fa-crown me-1"></i>${c.type}</span>`
-            : `<span class="badge-regular">${c.type}</span>`;
+                const typeBadge = c.type === 'VIP' ?
+                    `<span class="badge-vip"><i class="fas fa-crown me-1"></i>${c.type}</span>` :
+                    `<span class="badge-regular">${c.type}</span>`;
 
-        const statusLower = (c.status || '').toLowerCase();
-        const statusBadge = `<span class="badge-${statusLower}">${c.status}</span>`;
+                const statusLower = (c.status || '').toLowerCase();
+                const statusBadge = `<span class="badge-${statusLower}">${c.status}</span>`;
 
-        const managerBtns = IS_MANAGER ? `
+                const managerBtns = IS_MANAGER ? `
             <button class="btn btn-sm btn-outline-warning px-2 btn-change-status"
                 data-id="${c.id}" title="{{ __('messages.change_status') }}">
                 <i class="fas fa-toggle-on"></i>
@@ -209,7 +310,7 @@ function renderTable(data) {
                 <i class="fas fa-trash"></i>
             </button>` : '';
 
-        return `<tr>
+                return `<tr>
             <td>${i+1}</td>
             <td>${avatar}</td>
             <td><strong>${c.name}</strong></td>
@@ -230,33 +331,36 @@ function renderTable(data) {
                 </div>
             </td>
         </tr>`;
-    });
-    $('#customerTableBody').html(rows.join(''));
-}
+            });
+            $('#customerTableBody').html(rows.join(''));
+        }
 
-/* ─── View detail modal ─── */
-$(document).on('click', '.btn-view', function() {
-    const id   = $(this).data('id');
-    const name = $(this).data('name');
-    $('#modalCustomerName').text(name);
-    $('#modalBody').html('<div class="text-center py-4"><div class="spinner-border text-primary"></div></div>');
-    $('#customerModal').modal('show');
+        /* ─── View detail modal ─── */
+        $(document).on('click', '.btn-view', function() {
+            const id = $(this).data('id');
+            const name = $(this).data('name');
+            $('#modalCustomerName').text(name);
+            $('#modalBody').html(
+                '<div class="text-center py-4"><div class="spinner-border text-primary"></div></div>');
+            $('#customerModal').modal('show');
 
-    $.get(SHOW_URL + id, function(res) {
-        const c = res.customer;
-        const avatar = c.image_url
-            ? `<img src="${c.image_url}" class="rounded-circle mb-3" style="width:80px;height:80px;object-fit:cover;">`
-            : `<div class="rounded-circle bg-primary text-white d-flex align-items-center justify-content-center mx-auto mb-3" style="width:80px;height:80px;font-size:2rem;">${c.first_name.charAt(0)}</div>`;
+            $.get(SHOW_URL + id, function(res) {
+                const c = res.customer;
+                const avatar = c.image_url ?
+                    `<img src="${c.image_url}" class="rounded-circle mb-3" style="width:80px;height:80px;object-fit:cover;">` :
+                    `<div class="rounded-circle bg-primary text-white d-flex align-items-center justify-content-center mx-auto mb-3" style="width:80px;height:80px;font-size:2rem;">${c.first_name.charAt(0)}</div>`;
 
-        const officers = c.officers.length
-            ? c.officers.map(o => `<span class="badge bg-secondary me-1">${o.name}</span>`).join('')
-            : '<span class="text-muted">—</span>';
+                const officers = c.officers.length ?
+                    c.officers.map(o => `<span class="badge bg-secondary me-1">${o.name}</span>`).join('') :
+                    '<span class="text-muted">—</span>';
 
-        const offers = c.offers.length
-            ? c.offers.map(o => `<span class="badge bg-purple me-1" style="background:#7c3aed;">${o.name}</span>`).join('')
-            : '<span class="text-muted">—</span>';
+                const offers = c.offers.length ?
+                    c.offers.map(o =>
+                        `<span class="badge bg-purple me-1" style="background:#7c3aed;">${o.name}</span>`)
+                    .join('') :
+                    '<span class="text-muted">—</span>';
 
-        $('#modalBody').html(`
+                $('#modalBody').html(`
             <div class="text-center mb-4">${avatar}
                 <h5 class="mb-0">${c.first_name} ${c.last_name}</h5>
                 <small class="text-muted">${c.type || ''}</small>
@@ -283,53 +387,64 @@ $(document).on('click', '.btn-view', function() {
                     <div>${offers}</div>
                 </div></div>
             </div>`);
-    });
-});
+            });
+        });
 
-/* ─── Status change (manager) ─── */
-$(document).on('click', '.btn-change-status', function() {
-    $('#statusCustomerId').val($(this).data('id'));
-    $('#statusModal').modal('show');
-});
+        /* ─── Status change (manager) ─── */
+        $(document).on('click', '.btn-change-status', function() {
+            $('#statusCustomerId').val($(this).data('id'));
+            $('#statusModal').modal('show');
+        });
 
-$('#confirmStatusBtn').on('click', function() {
-    const id  = $('#statusCustomerId').val();
-    const sid = $('#newStatusSelect').val();
-    $.ajax({
-        url: STATUS_URL + id + '/status',
-        type: 'PATCH',
-        data: { customer_status_id: sid, _token: CSRF },
-        success: function() {
-            $('#statusModal').modal('hide');
+        $('#confirmStatusBtn').on('click', function() {
+            const id = $('#statusCustomerId').val();
+            const sid = $('#newStatusSelect').val();
+            $.ajax({
+                url: STATUS_URL + id + '/status',
+                type: 'PATCH',
+                data: {
+                    customer_status_id: sid,
+                    _token: CSRF
+                },
+                success: function() {
+                    $('#statusModal').modal('hide');
+                    doSearch();
+                }
+            });
+        });
+
+        /* ─── Delete (manager) ─── */
+        $(document).on('click', '.btn-delete', function() {
+            const id = $(this).data('id');
+            const name = $(this).data('name');
+            if (!confirm(`{{ __('messages.confirm_delete_customer') }}\n${name}`)) return;
+            $.ajax({
+                url: DELETE_URL + id,
+                type: 'DELETE',
+                data: {
+                    _token: CSRF
+                },
+                success: function() {
+                    doSearch();
+                },
+                error: function(xhr) {
+                    alert(xhr.responseJSON?.message || 'Error');
+                }
+            });
+        });
+
+        /* ─── Wiring ─── */
+        $('#searchBtn').on('click', doSearch);
+        $('#clearBtn').on('click', function() {
+            $('#searchInput').val('');
+            $('#typeFilter, #statusFilter').val('');
             doSearch();
-        }
-    });
-});
+        });
+        $('#searchInput').on('keyup', function(e) {
+            if (e.key === 'Enter') doSearch();
+        });
 
-/* ─── Delete (manager) ─── */
-$(document).on('click', '.btn-delete', function() {
-    const id   = $(this).data('id');
-    const name = $(this).data('name');
-    if (!confirm(`{{ __('messages.confirm_delete_customer') }}\n${name}`)) return;
-    $.ajax({
-        url: DELETE_URL + id,
-        type: 'DELETE',
-        data: { _token: CSRF },
-        success: function() { doSearch(); },
-        error: function(xhr) { alert(xhr.responseJSON?.message || 'Error'); }
-    });
-});
-
-/* ─── Wiring ─── */
-$('#searchBtn').on('click', doSearch);
-$('#clearBtn').on('click', function() {
-    $('#searchInput').val('');
-    $('#typeFilter, #statusFilter').val('');
-    doSearch();
-});
-$('#searchInput').on('keyup', function(e) { if (e.key === 'Enter') doSearch(); });
-
-// Auto-load on page open
-$(document).ready(doSearch);
-</script>
+        // Auto-load on page open
+        $(document).ready(doSearch);
+    </script>
 @endpush

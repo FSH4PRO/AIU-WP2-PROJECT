@@ -8,6 +8,7 @@ use App\Models\Employee;
 use App\Models\Role;
 use App\Models\Department;
 use App\Models\EmployeeStatus;
+use App\Models\Province;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\DB;
 
@@ -23,6 +24,15 @@ class SystemDataSeeder extends Seeder
         Department::truncate();
         EmployeeStatus::truncate();
         DB::statement('SET FOREIGN_KEY_CHECKS=1;');
+
+        //seed proviences
+        Province::insert([
+            ['name' => 'Damascus', 'created_at' => now(), 'updated_at' => now()],
+            ['name' => 'Aleppo', 'created_at' => now(), 'updated_at' => now()],
+            ['name' => 'Homs', 'created_at' => now(), 'updated_at' => now()],
+            ['name' => 'Latakia', 'created_at' => now(), 'updated_at' => now()],
+            ['name' => 'Hama', 'created_at' => now(), 'updated_at' => now()],
+        ]);
 
         EmployeeStatus::insert([
             ['name' => 'Active', 'code' => 'active', 'created_at' => now(), 'updated_at' => now()],

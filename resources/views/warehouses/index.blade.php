@@ -21,7 +21,7 @@
             <h3 class="mb-1"><i class="fas fa-warehouse me-2"></i>{{ __('messages.warehouses_title') }}</h3>
             <p class="mb-0 opacity-75">{{ __('messages.warehouses_subtitle') }}</p>
         </div>
-        @if(session('user_role') === 'employee' || session('user_role') === 'manager')
+        @if(session('role_name') === 'employee' || session('role_name') === 'manager')
         <a href="{{ route('warehouses.create') }}" class="btn btn-light fw-semibold">
             <i class="fas fa-plus me-1"></i> {{ __('messages.add_warehouse') }}
         </a>
@@ -120,7 +120,7 @@ const SEARCH_URL = "{{ route('warehouses.search') }}";
 const SHOW_URL   = "{{ url('/api/warehouses') }}/";
 const DELETE_URL = "{{ url('/api/warehouses') }}/";
 const EDIT_URL   = "{{ url('/warehouses') }}/";
-const IS_MANAGER = {{ session('user_role') === 'manager' ? 'true' : 'false' }};
+const IS_MANAGER = {{ session('role_name') === 'manager' ? 'true' : 'false' }};
 const CSRF       = "{{ csrf_token() }}";
 
 function doSearch() {

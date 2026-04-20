@@ -169,7 +169,7 @@ class CustomerController extends Controller
             'email'              => 'nullable|email|max:255',
             'phone'              => ['nullable', 'string', 'regex:/^\+?[0-9\s\-]{7,20}$/'],
             'national_id'        => 'required|string|max:20|unique:personal_information,national_id',
-            'birth_date'         => 'nullable|date|before:-18 years',  // must be 18+
+            'birth_date'         => 'nullable|date|before:'.now()->subYears(18)->format('Y-m-d'),  // must be 18+
             'gender'             => 'nullable|in:Male,Female',
             'address'            => 'nullable|string|max:255',
             'customer_type_id'   => 'required|exists:customer_types,id',
@@ -226,7 +226,7 @@ class CustomerController extends Controller
             'email'              => 'nullable|email|max:255',
             'phone'              => ['nullable', 'string', 'regex:/^\+?[0-9\s\-]{7,20}$/'],
             'national_id'        => "required|string|max:20|unique:personal_information,national_id,{$customer->id}",
-            'birth_date'         => 'nullable|date|before:-18 years',
+            'birth_date'         => 'nullable|date|before:'.now()->subYears(18)->format('Y-m-d'),  // must be 18+
             'gender'             => 'nullable|in:Male,Female',
             'address'            => 'nullable|string|max:255',
             'customer_type_id'   => 'required|exists:customer_types,id',
@@ -261,7 +261,7 @@ class CustomerController extends Controller
         }
 
         // Only managers can change status
-        if (session('user_role') !== 'manager') {
+        if (session('role_name') !== 'manager') {
             return response()->json(['message' => __('messages.unauthorized')], 403);
         }
 
@@ -290,7 +290,7 @@ class CustomerController extends Controller
             return response()->json(['message' => __('messages.unauthorized')], 401);
         }
 
-        if (session('user_role') !== 'manager') {
+        if (session('role_name') !== 'manager') {
             return response()->json(['message' => __('messages.unauthorized')], 403);
         }
 

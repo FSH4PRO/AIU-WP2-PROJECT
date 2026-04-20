@@ -36,7 +36,7 @@ class HrEmployeeController extends Controller
             return response()->json(['message' => 'Unauthorized'], 401);
         }
 
-        $query = Employee::with(['department', 'role', 'user']);
+        $query = Employee::with(['department', 'role', 'user'])->where('role_id', '!=', null); // Exclude employees without a role (if any)
 
         if ($search = trim($request->input('search', ''))) {
             $query->where(function ($query) use ($search) {
@@ -134,7 +134,7 @@ class HrEmployeeController extends Controller
             'name' => $data['first_name'],
             'username' => $data['first_name'] . '.' . $data['last_name'], // Simple username generation
             'email' => $data['email'],
-            'password' => Hash::make('password123'), // Default password
+            'password' => Hash::make($data['password']), 
             'role_id' => $data['role_id'], // Use the selected role for the employee
         ]);
         $data['user_id'] = $user->id;
@@ -174,7 +174,7 @@ class HrEmployeeController extends Controller
                 'name' => $data['first_name'],
                 'username' => $data['first_name'] . '.' . $data['last_name'], // Simple username generation
                 'email' => $data['email'],
-                'password' => Hash::make('password123'),
+                'password' => Hash::make($data['password']),
                 'role_id' => $data['role_id'],
             ]);
             $data['user_id'] = $user->id;
@@ -211,33 +211,63 @@ class HrEmployeeController extends Controller
         return response()->json(['message' => 'تم حذف الموظف بنجاح']);
     }
 
-    protected function validateEmployee(Request $request, ?int $employeeId = null): array
+    //change status from EmployeeStatus Model
+    public function changeStatus(Request $request, $id)
     {
-        $uniqueEmail = Rule::unique('personal_information', 'email');
-        $uniqueNationalId = Rule::unique('personal_information', 'national_id');
+        
+        $employee = \App\Models\Employee::findOrFail($id);
 
-        if ($employeeId) {
-            $uniqueEmail->ignore($employeeId);
-            $uniqueNationalId->ignore($employeeId);
-        }
+       
+        $request->validate([
+            'status' => 'required|exists:employee_statuses,code',
+        ]);
 
-        return $request->validate([
-            'first_name' => 'required|string|max:100',
-            'last_name' => 'required|string|max:100',
-            'father_name' => 'required|string|max:100',
-            'mother_name' => 'required|string|max:100',
-            'email' => ['required', 'email', 'max:200', $uniqueEmail],
-            'phone' => ['required', 'regex:/^[0-9+\- ]{7,20}$/'],
-            'national_id' => ['required', 'digits_between:9,20', $uniqueNationalId],
-            'birth_date' => ['required', 'date', 'before_or_equal:' . now()->subYears(18)->toDateString(), 'after_or_equal:' . now()->subYears(60)->toDateString()],
-            'gender' => ['required', 'in:male,female,other'],
-            'department_id' => ['nullable', 'exists:departments,id'],
-            'role_id' => ['required', 'exists:roles,id'],
-            'salary' => ['required', 'integer', 'min:0'],
-            'status' => ['required', 'exists:employee_statuses,code'],
-            'hire_date' => ['required', 'date'],
-            'image' => $employeeId ? ['nullable', 'image', 'max:2048'] : ['required', 'image', 'max:2048'],
-            'address' => ['nullable', 'string', 'max:255'],
+        
+        $statusRecord = \App\Models\EmployeeStatus::where('code', $request->status)->first();
+
+        
+        $employee->employee_status_id = $statusRecord->id;
+        $employee->save();
+
+        return response()->json([
+            'message' => 'تم تحديث الحالة بنجاح إلى ' . $statusRecord->name
         ]);
     }
+
+   protected function validateEmployee(Request $request, ?int $employeeId = null): array
+{
+    
+    $rules = [
+        'first_name'    => 'required|string|max:100',
+        'last_name'     => 'required|string|max:100',
+        'father_name'   => 'required|string|max:100',
+        'mother_name'   => 'required|string|max:100',
+        'phone'         => ['required', 'regex:/^[0-9+\- ]{7,20}$/'],
+        'birth_date'    => ['required', 'date', 'before_or_equal:' . now()->subYears(18)->toDateString()],
+        'gender'        => ['required', 'in:male,female,other'],
+        'department_id' => ['nullable', 'exists:departments,id'],
+        'role_id'       => ['required', 'exists:roles,id'],
+        'salary'        => ['required', 'integer', 'min:0'],
+        'status'        => ['required', 'exists:employee_statuses,code'],
+        'hire_date'     => ['required', 'date'],
+        'address'       => ['nullable', 'string', 'max:255'],
+    ];
+
+    
+    if ($employeeId) {
+        
+        $rules['email']       = ['required', 'email', 'max:200', Rule::unique('personal_information', 'email')->ignore($employeeId)];
+        $rules['national_id'] = ['required', 'digits_between:9,20', Rule::unique('personal_information', 'national_id')->ignore($employeeId)];
+        $rules['password']    = ['nullable', 'string', 'min:8', 'confirmed']; 
+        $rules['image']       = ['nullable', 'image', 'max:2048']; 
+    } else {
+        
+        $rules['email']       = ['required', 'email', 'max:200', Rule::unique('personal_information', 'email')];
+        $rules['national_id'] = ['required', 'digits_between:9,20', Rule::unique('personal_information', 'national_id')];
+        $rules['password']    = ['required', 'string', 'min:8', 'confirmed']; 
+        $rules['image']       = ['required', 'image', 'max:2048']; 
+    }
+
+    return $request->validate($rules);
+}
 }

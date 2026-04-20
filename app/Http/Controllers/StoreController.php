@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Employee;
+use App\Models\Province;
 use App\Models\Store;
 use App\Services\StoreService;
 use Illuminate\Http\Request;
@@ -56,7 +57,9 @@ class StoreController extends Controller
             ->whereHas('role', fn ($query) => $query->where('name', 'employee'))
             ->get();
 
-        return view('stores.create', compact('managers', 'staff'));
+        $provinces = Province::get();
+
+        return view('stores.create', compact('managers', 'staff' , 'provinces'));
     }
 
     public function store(Request $request)
@@ -110,7 +113,9 @@ class StoreController extends Controller
             ->whereHas('role', fn ($query) => $query->where('name', 'employee'))
             ->get();
 
-        return view('stores.edit', compact('store', 'managers', 'staff'));
+        $provinces = Province::get();
+
+        return view('stores.edit', compact('store', 'managers', 'staff', 'provinces'));
     }
 
     public function update(Request $request, Store $store)
@@ -143,7 +148,7 @@ class StoreController extends Controller
             return redirect()->route('login');
         }
 
-        if (session('user_role') !== 'manager') {
+        if (session('role_name') !== 'manager') {
             return redirect()
                 ->route('stores.index')
                 ->with('error', __('messages.unauthorized'));

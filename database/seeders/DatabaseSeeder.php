@@ -34,16 +34,46 @@ class DatabaseSeeder extends Seeder
 
 
         // ── Block 2: Customer lookup tables ──────────────────────
-        CustomerType::insertOrIgnore([
-            ['name' => 'Regular', 'created_at' => now(), 'updated_at' => now()],
-            ['name' => 'VIP',     'created_at' => now(), 'updated_at' => now()],
+        CustomerType::firstOrCreate([
+            'name' => 'Regular'
+        ], [
+            'created_at' => now(),
+            'updated_at' => now()
         ]);
 
-        CustomerStatus::insertOrIgnore([
-            ['name' => 'Active',   'created_at' => now(), 'updated_at' => now()],
-            ['name' => 'Inactive', 'created_at' => now(), 'updated_at' => now()],
-            ['name' => 'Pending',  'created_at' => now(), 'updated_at' => now()],
-            ['name' => 'Blocked',  'created_at' => now(), 'updated_at' => now()],
+        CustomerType::firstOrCreate([
+            'name' => 'VIP'
+        ], [
+            'created_at' => now(),
+            'updated_at' => now()
+        ]);
+
+        CustomerStatus::firstOrCreate([
+            'name' => 'Active'
+        ], [
+            'created_at' => now(),
+            'updated_at' => now()
+        ]);
+
+        CustomerStatus::firstOrCreate([
+            'name' => 'Inactive'
+        ], [
+            'created_at' => now(),
+            'updated_at' => now()
+        ]);
+
+        CustomerStatus::firstOrCreate([
+            'name' => 'Pending'
+        ], [
+            'created_at' => now(),
+            'updated_at' => now()
+        ]);
+
+        CustomerStatus::firstOrCreate([
+            'name' => 'Blocked'
+        ], [
+            'created_at' => now(),
+            'updated_at' => now()
         ]);
 
         $vipId      = CustomerType::where('name', 'VIP')->value('id');

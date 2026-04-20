@@ -292,5 +292,11 @@ return [
     'warehouse_staff'                 => 'موظف المستودع',
     'warehouse_store'                 => 'فرع المتجر',
     'warehouse_brochure'              => 'بروشور المستودع',
+    'father_name'                      => 'اسم الاب',
+    'products_title' => 'المنتجات',
+    'change_status' => 'تغيير الحالة',
+    'select_status' => 'اختر الحالة',
+    'password' => 'كلمة المرور',
+    'confirm_password' => 'تأكيد كلمة المرور',
 ];
 
