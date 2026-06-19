@@ -36,7 +36,7 @@ class HrEmployeeController extends Controller
             return response()->json(['message' => 'Unauthorized'], 401);
         }
 
-        $query = Employee::with(['department', 'role', 'user'])->where('role_id', '!=', null); // Exclude employees without a role (if any)
+        $query = Employee::with(['department', 'role', 'user'])->where('role_id', '!=', null); 
 
         if ($search = trim($request->input('search', ''))) {
             $query->where(function ($query) use ($search) {

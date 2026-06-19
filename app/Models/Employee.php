@@ -64,6 +64,16 @@ class Employee extends Model
         return $this->belongsTo(Store::class, 'store_id');
     }
 
+    public function warehouse(): BelongsTo
+    {
+        return $this->belongsTo(Warehouse::class, 'warehouse_id');
+    }
+
+    public function customer()
+    {
+        return $this->belongsTo(Customer::class, 'employee_id');
+    }
+
     /**
      * Customers assigned to this marketing officer (Block 2).
      */

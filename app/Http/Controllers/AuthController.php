@@ -41,7 +41,7 @@ class AuthController extends Controller
             'role_name' => $user->role->name,
             'department_name' => $user->employee->department->name,
 
-        ]);
+        ]); 
 
         return redirect()->route('dashboard');
     }
